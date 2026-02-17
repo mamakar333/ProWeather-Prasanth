@@ -36,51 +36,23 @@ import androidx.compose.ui.unit.dp
 import com.example.proweather.R
 
 /**
- * Loading placeholder card shown while fetching weather data from API.
- *
- * This component provides visual feedback to users while weather data is being loaded.
- * It uses a shimmer animation effect to indicate that content is loading.
- *
- * ## Design:
- * - Shows skeleton/placeholder boxes where actual data will appear
- * - Animated shimmer effect (pulsing alpha transparency)
- * - Displays city name if known, or shimmer placeholder if not
- * - Circular progress indicator on the right side
- * - Matches the layout of the actual WeatherCard for smooth transition
- *
- * ## When Used:
- * - City is being added and API call is in progress
- * - Initial fetch when app launches with saved cities
- * - Manual refresh of a city's weather data
- *
- * ## Animation Details:
- * - Infinite loop animation (never stops while visible)
- * - Alpha transitions from 0.3 to 0.7 over 1 second
- * - Reverse repeat mode (smooth back-and-forth pulsing)
- * - Creates "breathing" shimmer effect on placeholder boxes
- *
- * @param cityName Optional name of the city being loaded (e.g., "Dallas")
- *                 If provided, shows actual name. If null, shows shimmer placeholder.
- * @param modifier Optional Compose modifier for customization
+ * Placeholder card with a shimmer effect shown while weather data is loading.
+ * Matches the WeatherCard layout so the transition looks smooth.
  */
 @Composable
 fun LoadingWeatherCard(
     cityName: String? = null,
     modifier: Modifier = Modifier
 ) {
-    // Create infinite transition for shimmer animation
-    // This runs continuously while the composable is visible
     val infiniteTransition = rememberInfiniteTransition(label = "shimmer")
 
-    // Animate alpha value to create shimmer effect
-    // Alpha goes from 0.3 (more transparent) to 0.7 (less transparent)
-    // Over 1000ms (1 second) in each direction
+    // Pulsing alpha for the shimmer skeleton boxes
     val shimmerAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.3f,         // Start dim
-        targetValue = 0.7f,           // End brighter
+        initialValue = 0.3f,
+        targetValue = 0.7f,
         animationSpec = infiniteRepeatable(
-            animation = tween(1000),  // 1 second duration
-            repeatMode = RepeatMode.Reverse  // Go back and forth
+            animation = tween(1000),
+            repeatMode = RepeatMode.Reverse
         ),
         label = "shimmer"
     )
@@ -102,13 +74,11 @@ fun LoadingWeatherCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            // Left section: Shimmer placeholders
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 if (cityName != null) {
-                    // Show actual city name if available
                     Text(
                         text = cityName,
                         style = MaterialTheme.typography.titleMedium,
@@ -127,7 +97,6 @@ fun LoadingWeatherCard(
                     )
                 }
 
-                // Shimmer placeholder for description
                 Box(
                     modifier = Modifier
                         .width(80.dp)
@@ -138,7 +107,6 @@ fun LoadingWeatherCard(
                         )
                 )
 
-                // Shimmer placeholders for stats
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
@@ -163,7 +131,6 @@ fun LoadingWeatherCard(
                 }
             }
 
-            // Right section: Loading indicator
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp)

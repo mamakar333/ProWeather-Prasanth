@@ -1,16 +1,12 @@
 package com.example.proweather.utils;
 
 /**
- * Utility class containing user-friendly error messages.
- * <p>
- * This class is implemented in Java to demonstrate Kotlin-Java interoperability
- * as part of the 10% Java requirement for the project.
- * <p>
- * Centralizes error messages for consistency across the app and easier maintenance.
+ * User-facing error message constants.
+ * Written in Java for Kotlin-Java interop (10% Java requirement).
  */
 public final class ErrorMessages {
 
-    // Network-related errors
+    // Network
     public static final String NO_INTERNET =
         "No internet connection. Please check your network and try again.";
 
@@ -20,7 +16,7 @@ public final class ErrorMessages {
     public static final String SERVER_ERROR =
         "Server error occurred. Please try again later.";
 
-    // API-related errors
+    // API
     public static final String INVALID_API_KEY =
         "Invalid API key. Please check your OpenWeatherMap API key configuration.";
 
@@ -30,7 +26,7 @@ public final class ErrorMessages {
     public static final String CITY_NOT_FOUND =
         "City not found. Please check the city name and try again.";
 
-    // Location-related errors
+    // Location
     public static final String LOCATION_PERMISSION_DENIED =
         "Location permission denied. Please grant location permission or search for a city manually.";
 
@@ -40,26 +36,20 @@ public final class ErrorMessages {
     public static final String LOCATION_UNAVAILABLE =
         "Unable to determine your location. Please try searching for a city instead.";
 
-    // Input validation errors
+    // Validation
     public static final String EMPTY_CITY_NAME =
         "Please enter a city name.";
 
     public static final String INVALID_CITY_NAME =
         "Invalid city name. Please use only letters, numbers, and basic punctuation.";
 
-    // General errors
+    // General
     public static final String UNKNOWN_ERROR =
         "An unexpected error occurred. Please try again.";
 
     public static final String DATA_PARSING_ERROR =
         "Unable to process weather data. Please try again.";
 
-    /**
-     * Get a user-friendly error message for HTTP status codes.
-     *
-     * @param statusCode HTTP status code
-     * @return User-friendly error message
-     */
     public static String getHttpErrorMessage(int statusCode) {
         switch (statusCode) {
             case 400:
@@ -79,13 +69,6 @@ public final class ErrorMessages {
         }
     }
 
-    /**
-     * Format an error message with additional context.
-     *
-     * @param baseMessage Base error message
-     * @param context Additional context or details
-     * @return Formatted error message
-     */
     public static String formatError(String baseMessage, String context) {
         if (context == null || context.trim().isEmpty()) {
             return baseMessage;
@@ -93,7 +76,6 @@ public final class ErrorMessages {
         return baseMessage + "\n\nDetails: " + context;
     }
 
-    // Private constructor to prevent instantiation
     private ErrorMessages() {
         throw new AssertionError("Utility class - do not instantiate!");
     }

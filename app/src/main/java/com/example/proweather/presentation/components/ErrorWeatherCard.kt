@@ -24,18 +24,8 @@ import androidx.compose.ui.unit.dp
 import com.example.proweather.R
 
 /**
- * Compact error card displayed when weather data fetch fails.
- *
- * Design:
- * - Shows city name with error icon
- * - Displays concise error message
- * - Single close (X) button to dismiss
- * - Red/error themed background
- *
- * @param cityName Name of the city that failed to load (e.g., "Dallas")
- * @param errorMessage User-friendly error message (e.g., "City not found")
- * @param onDismiss Callback invoked when user clicks the close button - removes the city from saved list
- * @param modifier Optional Compose modifier for customization
+ * Compact error card shown when a city's weather fetch fails.
+ * Shows an error icon, message, and a close button to dismiss it.
  */
 @Composable
 fun ErrorWeatherCard(
@@ -44,7 +34,6 @@ fun ErrorWeatherCard(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // Card with error container color (light red background)
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -55,7 +44,6 @@ fun ErrorWeatherCard(
             containerColor = MaterialTheme.colorScheme.errorContainer
         )
     ) {
-        // Single row layout: icon + text + close button
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -63,13 +51,11 @@ fun ErrorWeatherCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Left section: Error icon + city name + error message
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.weight(1f) // Take remaining space
+                modifier = Modifier.weight(1f)
             ) {
-                // Error icon (red exclamation)
                 Icon(
                     imageVector = Icons.Default.ErrorOutline,
                     contentDescription = stringResource(R.string.cd_error),
@@ -77,7 +63,6 @@ fun ErrorWeatherCard(
                     modifier = Modifier.size(20.dp)
                 )
 
-                // City name and error message in one text
                 Text(
                     text = "$cityName: $errorMessage",
                     style = MaterialTheme.typography.bodyMedium,
@@ -87,7 +72,6 @@ fun ErrorWeatherCard(
                 )
             }
 
-            // Right section: Close button
             IconButton(
                 onClick = onDismiss,
                 modifier = Modifier.size(24.dp)

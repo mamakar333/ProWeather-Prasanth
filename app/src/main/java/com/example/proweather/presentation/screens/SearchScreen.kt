@@ -47,19 +47,7 @@ import com.example.proweather.R
 import com.example.proweather.domain.model.CitySuggestion
 import com.example.proweather.presentation.viewmodel.WeatherViewModel
 
-/**
- * Search screen for adding new cities to the weather list.
- *
- * Features:
- * - Search bar at the top for entering city names, zip codes, or states
- * - Auto-complete suggestions as user types
- * - Option to use current location
- * - Navigates back to home after adding a city
- *
- * @param viewModel Weather ViewModel (shared with main screen)
- * @param onNavigateBack Callback to navigate back to home
- * @param modifier Optional modifier
- */
+/** Search screen for finding and adding new cities. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchScreen(
@@ -72,7 +60,6 @@ fun SearchScreen(
     val showSuggestions by viewModel.showSuggestions.collectAsState()
     val searchHistory by viewModel.searchHistory.collectAsState()
 
-    // Location permission launcher
     val locationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
@@ -115,7 +102,6 @@ fun SearchScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            // Search bar
             SearchTextField(
                 query = searchQuery,
                 onQueryChange = { viewModel.updateSearchQuery(it) },
@@ -128,7 +114,6 @@ fun SearchScreen(
                     .padding(16.dp)
             )
 
-            // Use Current Location button
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -174,7 +159,6 @@ fun SearchScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // City suggestions list
             if (showSuggestions && citySuggestions.isNotEmpty()) {
                 Text(
                     text = stringResource(R.string.suggestions_label),
@@ -201,7 +185,6 @@ fun SearchScreen(
                     }
                 }
             } else if (searchQuery.isNotBlank() && !showSuggestions) {
-                // No suggestions found
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -230,7 +213,6 @@ fun SearchScreen(
                     }
                 }
             } else if (searchHistory.isNotEmpty() && searchQuery.length < 2) {
-                // Show recent searches when query is empty or too short
                 Text(
                     text = stringResource(R.string.recent_searches),
                     style = MaterialTheme.typography.titleSmall,
@@ -255,7 +237,6 @@ fun SearchScreen(
                     }
                 }
             } else {
-                // Empty state
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -289,9 +270,7 @@ fun SearchScreen(
     }
 }
 
-/**
- * Search text field with clear button.
- */
+/** Search text field with clear button. */
 @Composable
 private fun SearchTextField(
     query: String,
@@ -331,9 +310,7 @@ private fun SearchTextField(
     )
 }
 
-/**
- * Individual city suggestion item.
- */
+/** City suggestion row. */
 @Composable
 private fun CitySuggestionItem(
     suggestion: CitySuggestion,
@@ -382,9 +359,7 @@ private fun CitySuggestionItem(
     }
 }
 
-/**
- * Recent search item.
- */
+/** Recent search row. */
 @Composable
 private fun RecentSearchItem(
     searchText: String,

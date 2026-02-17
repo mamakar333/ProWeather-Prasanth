@@ -56,21 +56,8 @@ import com.example.proweather.presentation.state.WeatherUiState
 import com.example.proweather.presentation.viewmodel.WeatherViewModel
 
 /**
- * Main weather screen composable with multi-city support.
- *
- * Displays list of weather cards for saved cities.
- * Handles:
- * - Multiple city weather cards in a scrollable list
- * - Add city dialog with autocomplete
- * - Long-press to remove city functionality
- * - Location-based weather
- * - Loading, error, and empty states
- * - Temperature unit toggle
- * - Navigation to detail screen on card click
- *
- * @param viewModel Weather ViewModel (injected by Hilt)
- * @param onWeatherCardClick Callback when a weather card is clicked, receives the WeatherData
- * @param modifier Optional modifier
+ * Main screen showing weather cards for all saved cities.
+ * Long-press a card to delete, tap to see details.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -84,17 +71,15 @@ fun WeatherScreen(
     val useCelsius by viewModel.useCelsius.collectAsState()
     val shouldRequestLocationOnFirstLaunch by viewModel.shouldRequestLocationOnFirstLaunch.collectAsState()
 
-    // State for delete confirmation dialog
+    // Delete confirmation
     var cityToDelete by remember { mutableStateOf<String?>(null) }
 
-    // Location permission launcher
     val locationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
         val fineLocationGranted = permissions[Manifest.permission.ACCESS_FINE_LOCATION] ?: false
         val coarseLocationGranted = permissions[Manifest.permission.ACCESS_COARSE_LOCATION] ?: false
 
-        // Mark that we've requested location on first launch (whether granted or denied)
         viewModel.markLocationRequestedOnFirstLaunch()
 
         if (fineLocationGranted || coarseLocationGranted) {
@@ -102,7 +87,6 @@ fun WeatherScreen(
         }
     }
 
-    // Automatically request location permission on first app launch
     LaunchedEffect(shouldRequestLocationOnFirstLaunch) {
         if (shouldRequestLocationOnFirstLaunch) {
             locationPermissionLauncher.launch(
@@ -122,7 +106,6 @@ fun WeatherScreen(
             TopAppBar(
                 title = { Text(text = stringResource(R.string.app_name)) },
                 actions = {
-                    // Temperature unit toggle in top bar
                     FilterChip(
                         selected = useCelsius,
                         onClick = { viewModel.toggleTemperatureUnit() },
@@ -144,7 +127,6 @@ fun WeatherScreen(
             }
         }
     ) { paddingValues ->
-        // Content based on UI state
         when (val state = uiState) {
             is WeatherUiState.Initial -> {
                 EmptyStateView(
@@ -178,7 +160,6 @@ fun WeatherScreen(
 
             is WeatherUiState.Success -> {
                 if (!state.hasCities) {
-                    // Show empty state if no cities are saved
                     EmptyStateView(
                         onUseLocation = {
                             if (viewModel.hasLocationPermission()) {
@@ -196,7 +177,6 @@ fun WeatherScreen(
                         modifier = Modifier.padding(paddingValues)
                     )
                 } else {
-                    // Display list of weather cards
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(
@@ -207,7 +187,6 @@ fun WeatherScreen(
                         ),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        // Hint text
                         item {
                             Text(
                                 text = stringResource(R.string.card_hint),
@@ -220,14 +199,11 @@ fun WeatherScreen(
                             )
                         }
 
-                        // Weather cards for all saved cities (loaded, loading, or error)
-                        // Collect all city keys from all states
                         val allCityKeys = (state.cities.keys + state.loadingCities + state.errors.keys).toList()
 
                         items(
                             count = allCityKeys.size,
                             key = { index ->
-                                // Use index-based key to ensure uniqueness
                                 "${allCityKeys[index]}_$index"
                             }
                         ) { index ->
@@ -238,8 +214,6 @@ fun WeatherScreen(
                             val isLoading = state.loadingCities.contains(cityKey)
 
                             when {
-                                // Priority 1: Show error card if there's an error
-                                // Error cards are compact and only show close button
                                 error != null -> {
                                     ErrorWeatherCard(
                                         cityName = cityName,
@@ -247,13 +221,11 @@ fun WeatherScreen(
                                         onDismiss = { viewModel.removeCity(cityKey) }
                                     )
                                 }
-                                // Priority 2: Show loading card if loading and no data yet
                                 weatherData == null && isLoading -> {
                                     LoadingWeatherCard(
                                         cityName = cityName
                                     )
                                 }
-                                // Priority 3: Show normal card if we have data
                                 weatherData != null -> {
                                     WeatherCard(
                                         weatherData = weatherData,
@@ -280,14 +252,12 @@ fun WeatherScreen(
         }
     }
 
-    // Delete confirmation dialog
     cityToDelete?.let { cityKey ->
-        // Extract just the city name from the full key for display
         val displayName = cityKey.split(",").firstOrNull() ?: cityKey
         DeleteConfirmationDialog(
             cityName = displayName,
             onConfirm = {
-                viewModel.removeCity(cityKey)  // Use full key for deletion
+                viewModel.removeCity(cityKey)
                 cityToDelete = null
             },
             onDismiss = {
@@ -297,9 +267,7 @@ fun WeatherScreen(
     }
 }
 
-/**
- * Dialog for confirming city deletion.
- */
+/** Delete confirmation dialog. */
 @Composable
 private fun DeleteConfirmationDialog(
     cityName: String,
