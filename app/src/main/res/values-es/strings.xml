@@ -1,0 +1,76 @@
+<resources>
+    <string name="app_name">ProWeather</string>
+
+    <!-- WeatherScreen -->
+    <string name="card_hint">Toca para detalles • Mantén presionado para eliminar</string>
+    <string name="add_city">Agregar Ciudad</string>
+    <string name="remove_city_title">¿Eliminar Ciudad?</string>
+    <string name="remove_city_message">¿Estás seguro de que deseas eliminar %1$s de tus ciudades guardadas?</string>
+    <string name="delete_action">Eliminar</string>
+    <string name="cancel_action">Cancelar</string>
+
+    <!-- SearchScreen -->
+    <string name="search_title">Agregar Ciudad</string>
+    <string name="search_placeholder">Buscar ciudad, código postal o estado</string>
+    <string name="use_current_location">Usar Ubicación Actual</string>
+    <string name="suggestions_label">Sugerencias</string>
+    <string name="no_cities_found">No se encontraron ciudades</string>
+    <string name="add_anyway">Agregar \"%1$s\" de todos modos</string>
+    <string name="recent_searches">Búsquedas Recientes</string>
+    <string name="search_for_city">Buscar una ciudad</string>
+    <string name="search_hint">Ingresa nombre de ciudad, código postal o estado</string>
+
+    <!-- EmptyStateView -->
+    <string name="welcome_title">Bienvenido a ProWeather</string>
+    <string name="welcome_subtitle">Busca una ciudad para comenzar\no usa tu ubicación actual</string>
+    <string name="use_my_location">Usar Mi Ubicación</string>
+    <string name="grant_location_permission">Permitir Acceso a Ubicación</string>
+
+    <!-- ErrorView -->
+    <string name="error_title">¡Ups!</string>
+    <string name="retry_action">Reintentar</string>
+
+    <!-- LoadingWeatherCard -->
+    <string name="loading_text">Cargando…</string>
+
+    <!-- LoadingView -->
+    <string name="fetching_weather">Obteniendo datos del clima…</string>
+
+    <!-- WeatherDetailScreen -->
+    <string name="feels_like">Sensación térmica %1$s</string>
+    <string name="high_temp">Máx: %1$s</string>
+    <string name="low_temp">Mín: %1$s</string>
+    <string name="atmospheric_conditions">Condiciones Atmosféricas</string>
+    <string name="humidity_label">Humedad</string>
+    <string name="pressure_label">Presión</string>
+    <string name="pressure_value">%1$d hPa</string>
+    <string name="visibility_label">Visibilidad</string>
+    <string name="cloudiness_label">Nubosidad</string>
+    <string name="percentage_value">%1$d%%</string>
+    <string name="wind_section">Viento</string>
+    <string name="speed_label">Velocidad</string>
+    <string name="direction_label">Dirección</string>
+    <string name="direction_value">%1$s (%2$d°)</string>
+    <string name="gusts_label">Ráfagas</string>
+    <string name="gust_value">%1$d %2$s</string>
+    <string name="sun_schedule">Horario Solar</string>
+    <string name="sunrise_label">Amanecer</string>
+    <string name="sunset_label">Atardecer</string>
+    <string name="location_details">Detalles de Ubicación</string>
+    <string name="latitude_label">Latitud</string>
+    <string name="longitude_label">Longitud</string>
+    <string name="last_updated">Última actualización: %1$s</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_search">Buscar</string>
+    <string name="cd_back">Atrás</string>
+    <string name="cd_clear">Limpiar</string>
+    <string name="cd_location">Ubicación</string>
+    <string name="cd_error">Error</string>
+    <string name="cd_dismiss_error">Descartar error</string>
+    <string name="cd_recent_search">Búsqueda reciente</string>
+
+    <!-- Temperature unit -->
+    <string name="celsius_unit">°C</string>
+    <string name="fahrenheit_unit">°F</string>
+</resources>
